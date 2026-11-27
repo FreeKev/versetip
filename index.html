@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VerseTip</title>
+<meta name="description" content="Hover any Bible reference on your site to read the verse. KJV with Greek and Hebrew, one script tag, public-domain texts.">
+<style>
+  :root { --bg: #faf7f1; --fg: #2b2620; --muted: #6f6558; --line: #e3d9c9; --accent: #8a4b1f; --code: #f1eadd; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #1b1916; --fg: #ece5d8; --muted: #a59a8a; --line: #38322b;
+    --accent: #e0a46e; --code: #26221e; } }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 18px/1.65 Georgia, 'Times New Roman', serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 48px 16px 80px; }
+  h1 { font-size: 40px; margin: 0 0 4px; letter-spacing: -.01em; }
+  h2 { font: 600 14px/1.3 system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
+    margin: 40px 0 10px; }
+  .lede { color: var(--muted); margin: 0 0 28px; }
+  a { color: var(--accent); }
+  pre, code { font: 14px/1.5 ui-monospace, Menlo, monospace; background: var(--code); border-radius: 6px; }
+  code { padding: 1px 5px; }
+  pre { padding: 14px 16px; overflow-x: auto; border: 1px solid var(--line); }
+  pre code { padding: 0; background: none; }
+  .sample { border-left: 3px solid var(--line); padding-left: 18px; }
+  table { border-collapse: collapse; width: 100%; font: 14px/1.45 system-ui, sans-serif; }
+  td, th { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; }
+  td code { white-space: nowrap; }
+  .wrap { overflow-x: auto; }
+</style>
+</head>
+<body>
+<main>
+  <h1>VerseTip</h1>
+  <p class="lede">Hover a Bible reference to read the verse in the King James Version, with the Greek or Hebrew a click
+    away. One script tag, no account, public-domain texts.</p>
+
+  <h2>Try it</h2>
+  <div class="sample">
+    <p>“For God so loved the world” (John 3:16) is answered by the apostle’s argument in Rom 3:23; 6:23; 8:1-4, 28.
+      The Shepherd psalm, Ps 23, and the servant song of Isa 52:13–53:12 belong together with 1 Pet 2:21-25.</p>
+    <p>Abbreviations work too: Matt. 5:3-12, 1 Cor. 13, II Tim 3:16, Jude 3, Song of Songs 2:4, Heb 11:1.
+      Where the Hebrew numbers verses differently, the card says so: Mal 4:2, Ps 51:10, Joel 2:28.</p>
+    <p>Ordinary words are left alone: this is 5 times better, and I am 3 steps away.</p>
+  </div>
+
+  <h2>Add it to your site</h2>
+  <pre><code>&lt;script src="https://cdn.jsdelivr.net/gh/FreeKev/versetip@1/dist/versetip.min.js" defer&gt;&lt;/script&gt;</code></pre>
+  <p>That is all. References in your pages become links with a hover card. Set options with <code>data-</code>
+    attributes on the script tag:</p>
+  <pre><code>&lt;script src="https://cdn.jsdelivr.net/gh/FreeKev/versetip@1/dist/versetip.min.js"
+        data-original="show" data-greek="byz" data-link="none" defer&gt;&lt;/script&gt;</code></pre>
+
+  <div class="wrap"><table>
+    <tr><th>Option</th><th>Default</th><th>Values</th></tr>
+    <tr><td><code>data-original</code></td><td><code>toggle</code></td><td><code>toggle</code> adds a Greek/Hebrew tab, <code>show</code> shows both, <code>off</code> hides it</td></tr>
+    <tr><td><code>data-greek</code></td><td><code>tr</code></td><td><code>tr</code> Scrivener’s Textus Receptus (1894), <code>byz</code> Robinson-Pierpont Byzantine (2018)</td></tr>
+    <tr><td><code>data-hebrew</code></td><td><code>points</code></td><td><code>points</code> vowels, <code>full</code> with accents, <code>consonants</code></td></tr>
+    <tr><td><code>data-link</code></td><td><code>biblegateway</code></td><td><code>none</code>, or a URL with <code>{ref}</code> <code>{book}</code> <code>{chapter}</code> <code>{verse}</code> <code>{osis}</code></td></tr>
+    <tr><td><code>data-root</code></td><td><code>body</code></td><td>CSS selector: only tag inside this element</td></tr>
+    <tr><td><code>data-ignore</code></td><td></td><td>CSS selector never tagged (also <code>.versetip-ignore</code>)</td></tr>
+    <tr><td><code>data-observe</code></td><td><code>false</code></td><td><code>true</code> tags content added later</td></tr>
+    <tr><td><code>data-theme</code></td><td><code>auto</code></td><td><code>light</code>, <code>dark</code></td></tr>
+  </table></div>
+
+  <h2>Texts</h2>
+  <p>King James Version; Scrivener’s 1894 Textus Receptus and the Robinson-Pierpont Byzantine text (Greek); the
+    Westminster Leningrad Codex (Hebrew), with its verses mapped to KJV numbering. All are in the public domain.
+    Source code and data on <a href="https://github.com/FreeKev/versetip">GitHub</a>.</p>
+</main>
+<script src="dist/versetip.min.js" defer></script>
+</body>
+</html>

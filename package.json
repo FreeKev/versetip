@@ -1,0 +1,37 @@
+{
+  "name": "versetip",
+  "version": "1.0.0",
+  "description": "Hover any Bible reference on a web page to read the verse: KJV, with optional Greek (TR / Byzantine) and Hebrew (WLC). One script tag, public-domain texts.",
+  "type": "module",
+  "main": "src/parse.js",
+  "files": [
+    "dist",
+    "data",
+    "src"
+  ],
+  "scripts": {
+    "build": "node scripts/bundle.mjs",
+    "data": "node scripts/build-data.mjs",
+    "test": "node --test 'test/*.test.js'",
+    "demo": "node scripts/serve.mjs"
+  },
+  "keywords": [
+    "bible",
+    "scripture",
+    "reftagger",
+    "tooltip",
+    "kjv",
+    "greek",
+    "hebrew",
+    "verse"
+  ],
+  "author": "Joseph Johnson",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/FreeKev/versetip.git"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.12"
+  }
+}
