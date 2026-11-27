@@ -31,15 +31,16 @@
 <body>
 <main>
   <h1>VerseTip</h1>
-  <p class="lede">Hover a Bible reference to read the verse in the King James Version, with the Greek or Hebrew a click
-    away. One script tag, no account, public-domain texts.</p>
+  <p class="lede">Hover a Bible reference to read the verse in the King James Version, with the Greek or Hebrew,
+    the Septuagint and the Vulgate a click away. One script tag, no account, public-domain texts.</p>
 
   <h2>Try it</h2>
   <div class="sample">
     <p>“For God so loved the world” (John 3:16) is answered by the apostle’s argument in Rom 3:23; 6:23; 8:1-4, 28.
       The Shepherd psalm, Ps 23, and the servant song of Isa 52:13–53:12 belong together with 1 Pet 2:21-25.</p>
     <p>Abbreviations work too: Matt. 5:3-12, 1 Cor. 13, II Tim 3:16, Jude 3, Song of Songs 2:4, Heb 11:1.
-      Where the Hebrew numbers verses differently, the card says so: Mal 4:2, Ps 51:10, Joel 2:28.</p>
+      Where the Hebrew, Septuagint or Vulgate numbers verses differently, the card says so: Mal 4:2, Ps 51:10,
+      Joel 2:28, Jer 31:31, 1 Kgs 14:1.</p>
     <p>Ordinary words are left alone: this is 5 times better, and I am 3 steps away.</p>
   </div>
 
@@ -52,20 +53,24 @@
 
   <div class="wrap"><table>
     <tr><th>Option</th><th>Default</th><th>Values</th></tr>
-    <tr><td><code>data-original</code></td><td><code>toggle</code></td><td><code>toggle</code> adds a Greek/Hebrew tab, <code>show</code> shows both, <code>off</code> hides it</td></tr>
+    <tr><td><code>data-original</code></td><td><code>toggle</code></td><td><code>toggle</code> a tab per text, <code>show</code> every text at once, <code>off</code> KJV only</td></tr>
+    <tr><td><code>data-texts</code></td><td><code>original,lxx,vulgate</code></td><td>Tabs after KJV: <code>original</code> (Greek/Hebrew), <code>lxx</code>, <code>vulgate</code></td></tr>
     <tr><td><code>data-greek</code></td><td><code>tr</code></td><td><code>tr</code> Scrivener’s Textus Receptus (1894), <code>byz</code> Robinson-Pierpont Byzantine (2018)</td></tr>
     <tr><td><code>data-hebrew</code></td><td><code>points</code></td><td><code>points</code> vowels, <code>full</code> with accents, <code>consonants</code></td></tr>
-    <tr><td><code>data-link</code></td><td><code>biblegateway</code></td><td><code>none</code>, or a URL with <code>{ref}</code> <code>{book}</code> <code>{chapter}</code> <code>{verse}</code> <code>{osis}</code></td></tr>
+    <tr><td><code>data-link</code></td><td><code>stepbible</code></td><td><code>biblegateway</code>, <code>none</code>, or a URL with <code>{ref}</code> <code>{book}</code> <code>{chapter}</code> <code>{verse}</code> <code>{osis}</code></td></tr>
     <tr><td><code>data-root</code></td><td><code>body</code></td><td>CSS selector: only tag inside this element</td></tr>
     <tr><td><code>data-ignore</code></td><td></td><td>CSS selector never tagged (also <code>.versetip-ignore</code>)</td></tr>
     <tr><td><code>data-observe</code></td><td><code>false</code></td><td><code>true</code> tags content added later</td></tr>
     <tr><td><code>data-theme</code></td><td><code>auto</code></td><td><code>light</code>, <code>dark</code></td></tr>
+    <tr><td><code>data-credit</code></td><td><code>true</code></td><td><code>false</code> hides the “VerseTip by HolyCulture” line</td></tr>
   </table></div>
 
   <h2>Texts</h2>
-  <p>King James Version; Scrivener’s 1894 Textus Receptus and the Robinson-Pierpont Byzantine text (Greek); the
-    Westminster Leningrad Codex (Hebrew), with its verses mapped to KJV numbering. All are in the public domain.
+  <p>King James Version; Scrivener’s 1894 Textus Receptus and the Robinson-Pierpont Byzantine text (Greek New
+    Testament); the Westminster Leningrad Codex (Hebrew); Brenton’s Septuagint; the Clementine Vulgate. All are in
+    the public domain, and every text is mapped to KJV verse numbers with STEPBible’s versification tables.
     Source code and data on <a href="https://github.com/FreeKev/versetip">GitHub</a>.</p>
+  <p class="lede" style="margin-top:32px">Made by <a href="https://www.holyculture.org/">HolyCulture</a>.</p>
 </main>
 <script src="dist/versetip.min.js" defer></script>
 </body>

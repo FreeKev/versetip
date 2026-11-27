@@ -8,6 +8,17 @@
 | `tr` | Scrivener's Textus Receptus (1894), unaccented | [byztxt/greektext-scrivener](https://github.com/byztxt/greektext-scrivener) @ `6049a43` (Maurice A. Robinson) | Public domain |
 | `byz` | Robinson-Pierpont Byzantine Textform (2018), accented | [byztxt/byzantine-majority-text](https://github.com/byztxt/byzantine-majority-text) @ `ec71074` | Public domain (CC0) |
 | `wlc` | Westminster Leningrad Codex | [openscriptures/morphhb](https://github.com/openscriptures/morphhb) @ `db6c5c9` | Text public domain; only the words are used, not OSHB's morphology |
+| `lxx` | Brenton's Septuagint (Greek text, Bagster 1851) | [eBible.org grcbrent](https://ebible.org/find/details.php?id=grcbrent), VPL zip SHA-256 `0d760225…cd18a` | Public domain |
+| `vul` | Clementine Vulgate (1598) | [eBible.org latVUC](https://ebible.org/find/details.php?id=latVUC), VPL zip SHA-256 `bf13a76c…5301b` | Public domain |
+
+Two more sources are used only to build the verse maps, and none of their text is shipped:
+
+- [STEPBible TVTMS](https://github.com/STEPBible/STEPBible-Data/tree/master/Versification) @ `5de0a47`
+  (Translators Versification Traditions with Methodology for Standardisation, Tyndale House Cambridge,
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)): how the Hebrew, Greek and Latin traditions number
+  each passage, with tests for telling which one an edition follows.
+- Brenton's English translation of the Septuagint ([eBible.org eng-Brenton](https://ebible.org/find/details.php?id=eng-Brenton),
+  public domain), which has the same verse numbers as his Greek and is used to check the Septuagint map against the KJV.
 
 ## Format
 
@@ -22,6 +33,21 @@ Books use OSIS ids (`Gen`, `1Sam`, `John`, `Rev`). Every text uses KJV chapter a
 - **byz**: Robinson-Pierpont prints the Romans doxology at 14:24-26; it is stored at 16:25-27 as in the KJV.
   John 7:53-8:11 and Acts 24:6b-8a come from the edition's separate files. Luke 17:36, Acts 8:37 and Acts 15:34 are
   not in this text.
+
+- **lxx** and **vul**: for each passage where the traditions differ, `scripts/tvtms.mjs` runs TVTMS's tests
+  against the actual text to pick the column (Greek, Brenton, Latin, ...) it follows, then pairs that column with
+  the KJV column. Lettered sub-verses (Brenton's 3 Kgdms 12:24a-z, Prov 24:22a-t) are addressed individually and
+  labelled `12:24g`.
+- **lxx** is then checked verse by verse against Brenton's English: a mapping is kept when the English resembles the
+  KJV verse; chapters where Brenton's numbering drifts (Lev 8, Num 21, Num 27, Josh 19, Prov 7, Dan 4) are
+  re-aligned in order; a verse is moved only on strong evidence, and is left empty when no matching verse can be
+  found. Hand-set: Jer 25:15-38 (= Brenton 32:15-38), Jer 49 (Brenton orders the oracles Edom, Ammon, Kedar,
+  Damascus as 30:1-33, Elam as 25:14-19), and Prov 30-31:9 (= Brenton 24:22a-t and 24:35-62). Brenton's Esdras B is
+  split into Ezra (1-10) and Nehemiah (11-23). About 260 KJV verses have no Septuagint text; most are genuine
+  minuses of the Greek (1 Sam 17:12-31, Jer 33:14-26, Exod 28:23-28, ...).
+- **vul**: eBible's Clementine text joins a few verses (Ps 15:10-11 Vulg., John 11:56-57, 2 Cor 1:23-24); the second
+  KJV verse shows the joined verse. Its `[ ]` speech markers are removed. Gen 49:32 and Song 1:1 (a title in the
+  KJV) have no Vulgate counterpart.
 
 The book-name table (`src/books.js`) and reference grammar follow `bwref`, a reconstruction of BibleWorks 10's
 reference parser; no BibleWorks data is included.

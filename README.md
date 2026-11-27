@@ -2,11 +2,14 @@
 
 Hover a Bible reference on any web page to read the verse. VerseTip finds references like *John 3:16*,
 *Rom 8:1-4, 28* or *1 Cor. 13* in your text, turns them into links, and shows the passage in a small card: King
-James Version, with the Greek or Hebrew one click away.
+James Version, with the Greek or Hebrew, the Septuagint and the Vulgate one click away.
+
+Made by [HolyCulture](https://www.holyculture.org/).
 
 - One script tag. No account, no API key, no server of your own.
-- Public-domain texts: **KJV**, **Scrivener's 1894 Textus Receptus** or the **Robinson-Pierpont Byzantine** text
-  for the New Testament, and the **Westminster Leningrad Codex** for the Old.
+- Public-domain texts: **KJV**; **Scrivener's 1894 Textus Receptus** or the **Robinson-Pierpont Byzantine** text
+  for the New Testament; the **Westminster Leningrad Codex** for the Old; **Brenton's Septuagint** (Old Testament)
+  and the **Clementine Vulgate** (both Testaments).
 - Works with mouse, keyboard (focus a reference) and touch (tap to show, tap again to follow the link).
 - Light and dark themes; the card lives in a shadow root, so your site's CSS and VerseTip's don't collide.
 
@@ -42,10 +45,11 @@ or with a global set before the script loads:
 
 | Option | Default | Values |
 | --- | --- | --- |
-| `original` | `toggle` | `toggle`: a Greek/Hebrew tab on the card. `show`: English and original together. `off`: English only |
+| `original` | `toggle` | `toggle`: a tab for each text. `show`: every text at once. `off`: KJV only |
+| `texts` | `original,lxx,vulgate` | Which texts get tabs after KJV, in order: `original` (Greek or Hebrew), `lxx` (Old Testament only), `vulgate` |
 | `greek` | `tr` | `tr`: Scrivener's Textus Receptus (1894, unaccented). `byz`: Robinson-Pierpont Byzantine (2018, accented) |
 | `hebrew` | `points` | `points`: vowel points. `full`: with cantillation marks. `consonants`: unpointed |
-| `link` | `biblegateway` | Where a reference links. `none` for no link, or a URL template using `{ref}`, `{book}`, `{chapter}`, `{verse}`, `{osis}` |
+| `link` | `stepbible` | Where a reference links: `stepbible` (STEP Bible, no ads), `biblegateway`, `none`, or a URL template using `{ref}`, `{book}`, `{chapter}`, `{verse}`, `{osis}` |
 | `target` | `_blank` | Link target |
 | `root` | `body` | CSS selector: tag references only inside this element |
 | `ignore` | | CSS selector whose contents are never tagged |
@@ -54,12 +58,13 @@ or with a global set before the script loads:
 | `max-verses` | `10` | Longest passage shown in full; longer ones end with "…" |
 | `fonts` | `true` | Load Noto Serif Hebrew / Noto Serif from Google Fonts the first time Greek or Hebrew is shown |
 | `auto` | `true` | `false`: don't tag on load; call `VerseTip.start()` yourself |
+| `credit` | `true` | The "VerseTip by HolyCulture" line on the card |
 
 Example link templates:
 
 ```html
 data-link="https://www.blueletterbible.org/search/preSearch.cfm?Criteria={ref}&t=KJV"
-data-link="https://www.stepbible.org/?q=reference={osis}"
+data-link="https://www.stepbible.org/?q=version=ESV|reference={osis}"
 ```
 
 ### Leaving things alone
@@ -113,15 +118,17 @@ elsewhere, set `data-data-url="https://example.com/bible-data/"`.
 
 ## Texts and numbering
 
-All texts use KJV chapter and verse numbers. Where the Hebrew Bible numbers a verse differently (Malachi 4,
-Joel 2-3, many Psalm titles), the card notes the Hebrew number. See [SOURCES.md](SOURCES.md) for sources, pinned
-versions and every adjustment.
+Every text is looked up by KJV chapter and verse. Where another text numbers the verse differently (Malachi 4 in
+the Hebrew, Psalm 23 = Septuagint and Vulgate Psalm 22, Jeremiah 25-51 in the Septuagint), the card notes that
+text's own number. The Septuagint lacks some verses the KJV has (1 Sam 17:12-31, Jer 33:14-26, ...); the card
+says so instead of guessing. See [SOURCES.md](SOURCES.md) for sources, how the numbering is mapped, and every
+adjustment.
 
 ## Development
 
 ```sh
 npm install
-npm test            # parser tests
+npm test            # parser and data tests
 npm run build       # dist/versetip.js and dist/versetip.min.js
 npm run demo        # http://127.0.0.1:8642/
 npm run data        # re-download the sources and rebuild data/ (and src/counts.js)
@@ -129,4 +136,5 @@ npm run data        # re-download the sources and rebuild data/ (and src/counts.
 
 ## License
 
-Code: MIT. Bible texts: public domain (see [SOURCES.md](SOURCES.md)).
+Code: MIT. Bible texts: public domain. Verse mapping data: derived from STEPBible's TVTMS (CC BY 4.0). See
+[SOURCES.md](SOURCES.md).

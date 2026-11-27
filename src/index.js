@@ -8,10 +8,11 @@ const SCRIPT = document.currentScript;
 
 const DEFAULTS = {
   version: 'kjv',
-  original: 'toggle',      // 'toggle' (a Greek/Hebrew tab), 'show' (both at once), 'off'
+  original: 'toggle',      // 'toggle' (tabs), 'show' (every text at once), 'off' (KJV only)
+  texts: 'original,lxx,vulgate',  // tabs after KJV: original (Greek/Hebrew), lxx (OT only), vulgate
   greek: 'tr',             // 'tr' Scrivener 1894 | 'byz' Robinson-Pierpont 2018
   hebrew: 'points',        // 'points' vowels only | 'full' with cantillation | 'consonants'
-  link: 'biblegateway',    // 'biblegateway' | 'none' | a URL template with {ref} {book} {chapter} {verse} {osis}
+  link: 'stepbible',       // 'stepbible' | 'biblegateway' | 'none' | a URL template with {ref} {book} {chapter} {verse} {osis}
   target: '_blank',
   root: 'body',
   ignore: '',              // extra CSS selector whose contents are never tagged
@@ -21,16 +22,23 @@ const DEFAULTS = {
   fonts: true,             // load Noto Serif Hebrew/Greek from Google Fonts when the original is first shown
   dataUrl: null,           // default: ../data/ next to this script (jsDelivr or self-hosted)
   auto: true,              // tag the page on load
+  credit: true,            // 'VerseTip by HolyCulture' line on the card
 };
 
 const SKIP = 'a, script, style, textarea, input, select, option, button, code, pre, kbd, samp, noscript, svg, math, ' +
   'iframe, [contenteditable=""], [contenteditable="true"], .versetip-ignore, [data-versetip-ignore], .versetip';
 
 const LINKS = {
+  stepbible: 'https://www.stepbible.org/?q=version=KJV|reference={osis}',
   biblegateway: 'https://www.biblegateway.com/passage/?search={ref}&version=KJV',
 };
 
-const LABELS = { kjv: 'KJV', tr: 'Greek (TR)', byz: 'Greek (Byz)', wlc: 'Hebrew (WLC)' };
+const LABELS = {
+  kjv: 'King James Version', tr: 'Greek: Textus Receptus (Scrivener 1894)', byz: 'Greek: Byzantine (Robinson-Pierpont)',
+  wlc: 'Hebrew: Westminster Leningrad Codex', lxx: 'Septuagint (Brenton)', vul: 'Vulgate (Clementine)',
+};
+const NUMBERING = { wlc: 'Hebrew', lxx: 'Septuagint', vul: 'Vulgate' };
+const LANG = { kjv: 'en', tr: 'grc', byz: 'grc', lxx: 'grc', wlc: 'he', vul: 'la' };
 
 function readConfig() {
   const cfg = { ...DEFAULTS, ...(window.VerseTipConfig || {}) };
@@ -202,8 +210,11 @@ sup { color: var(--accent); font: 600 10px/1 system-ui, sans-serif; margin-right
 .more, .msg { color: var(--muted); font-style: italic; }
 footer { display: flex; justify-content: space-between; gap: 8px; padding: 7px 14px 9px; border-top: 1px solid var(--line);
   font: 12px/1.3 system-ui, -apple-system, 'Segoe UI', sans-serif; color: var(--muted); }
-footer a { color: var(--accent); text-decoration: none; }
-footer a:hover { text-decoration: underline; }
+footer a, .credit a { color: var(--accent); text-decoration: none; }
+footer a:hover, .credit a:hover { text-decoration: underline; }
+.credit { padding: 0 14px 8px; margin-top: -3px; font: 11px/1.3 system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: var(--muted); }
+header { flex-wrap: wrap; }
 `;
 
 let host, box, current = null, showTimer = 0, hideTimer = 0, tab = 'kjv', touchOpen = null, fontsLoaded = false;
@@ -226,9 +237,17 @@ function ensureBox() {
   return box;
 }
 
-function originalFor(p) {
-  if (cfg.original === 'off') return null;
-  return BY_ID.get(p.book).nt ? cfg.greek : 'wlc';
+/** [[version, tab label]] for a passage: KJV first, then the configured texts that have this book. */
+function textsFor(p) {
+  const nt = BY_ID.get(p.book).nt;
+  const out = [['kjv', 'KJV']];
+  if (cfg.original === 'off') return out;
+  for (const t of String(cfg.texts).split(/[\s,]+/)) {
+    if (t === 'original') out.push(nt ? [cfg.greek, 'Greek'] : ['wlc', 'Hebrew']);
+    else if (t === 'lxx' && !nt) out.push(['lxx', 'LXX']);
+    else if (t === 'vulgate' || t === 'vul') out.push(['vul', 'Vulgate']);
+  }
+  return out;
 }
 
 function loadFonts() {
@@ -253,7 +272,7 @@ function el(tag, attrs = {}, ...kids) {
 
 async function section(version, p, heading) {
   const { list, more } = await verses(version, p, cfg.maxVerses);
-  const cls = version === 'wlc' ? 'heb' : version === 'kjv' ? '' : 'grc';
+  const cls = { wlc: 'heb', tr: 'grc', byz: 'grc', lxx: 'grc' }[version] ?? '';
   const sec = el('div', { class: 'sec' }, heading ? el('h4', {}, LABELS[version]) : null);
   if (!list.length) {
     sec.append(el('p', { class: 'msg' }, version === 'kjv' ? 'Could not load this passage.' : 'Not in this text.'));
@@ -264,12 +283,13 @@ async function section(version, p, heading) {
   for (const v of list) {
     const num = crossChapter || v.verse === 1 && v.chapter !== p.chapter ? `${v.chapter}:${v.verse}` : `${v.verse}`;
     const text = version === 'wlc' ? hebrew(v.text) : v.text;
-    sec.append(el('p', { class: cls, lang: version === 'wlc' ? 'he' : version === 'kjv' ? 'en' : 'grc' },
+    sec.append(el('p', { class: cls, lang: LANG[version] },
       multi ? el('sup', {}, num) : null, text));
   }
   const moved = list.filter((v) => v.label);
   if (moved.length) {
-    sec.append(el('p', { class: 'note' }, `Hebrew numbering: ${moved[0].label}${moved.length > 1 ? ' …' + moved.at(-1).label : ''}`));
+    sec.append(el('p', { class: 'note' },
+      `${NUMBERING[version]} numbering: ${moved[0].label}${moved.length > 1 ? ' … ' + moved.at(-1).label : ''}`));
   }
   if (more) sec.append(el('p', { class: 'more' }, '…'));
   return sec;
@@ -277,31 +297,30 @@ async function section(version, p, heading) {
 
 async function render(target, p) {
   const b = ensureBox();
-  const orig = originalFor(p);
-  if (tab !== 'kjv' && tab !== 'orig') tab = 'kjv';
+  const texts = textsFor(p);
+  if (!texts.some(([v]) => v === tab)) tab = 'kjv';
   const body = el('div', { class: 'body' }, el('p', { class: 'msg' }, 'Loading…'));
-  const tabs = orig && cfg.original === 'toggle'
-    ? el('div', { class: 'tabs', role: 'tablist' },
-      ...[['kjv', 'KJV'], ['orig', BY_ID.get(p.book).nt ? 'Greek' : 'Hebrew']].map(([k, label]) =>
-        el('button', { role: 'tab', 'aria-selected': String(tab === k), onclick: (e) => {
-          e.stopPropagation();
-          tab = k;
-          render(target, p);
-        } }, label)))
+  const tabs = texts.length > 1 && cfg.original === 'toggle'
+    ? el('div', { class: 'tabs', role: 'tablist' }, ...texts.map(([v, label]) =>
+      el('button', { role: 'tab', title: LABELS[v], 'aria-selected': String(tab === v), onclick: (e) => {
+        e.stopPropagation();
+        tab = v;
+        render(target, p);
+      } }, label)))
     : null;
   const url = target.href || href(p);
+  const shown = cfg.original === 'show' ? texts.map(([v]) => v) : [tab];
   b.replaceChildren(
     el('header', {}, el('b', {}, format(p)), tabs),
     body,
-    el('footer', {}, el('span', {}, cfg.original === 'toggle' && tab === 'orig' ? LABELS[orig] : 'King James Version'),
-      url ? el('a', { href: url, target: cfg.target || '_self', rel: 'noopener' }, 'Read in context ›') : null));
-  const sections = [];
-  if (cfg.original === 'show' && orig) {
-    sections.push(section(cfg.version, p, true), section(orig, p, true));
-  } else sections.push(section(tab === 'orig' && orig ? orig : cfg.version, p, false));
-  if (tab === 'orig' || cfg.original === 'show') loadFonts();
+    el('footer', {}, el('span', {}, shown.length > 1 ? '' : LABELS[tab]),
+      url ? el('a', { href: url, target: cfg.target || '_self', rel: 'noopener' },
+        cfg.link === 'stepbible' ? 'Open in STEP Bible ›' : 'Read in context ›') : null),
+    cfg.credit ? el('div', { class: 'credit' }, 'VerseTip by ',
+      el('a', { href: 'https://www.holyculture.org/', target: '_blank', rel: 'noopener' }, 'HolyCulture')) : null);
+  if (shown.some((v) => v !== 'kjv' && v !== 'vul')) loadFonts();
   position(target);
-  const done = await Promise.all(sections);
+  const done = await Promise.all(shown.map((v) => section(v, p, shown.length > 1)));
   if (current !== target) return;
   body.replaceChildren(...done);
   position(target);
