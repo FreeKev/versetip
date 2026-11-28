@@ -1,4 +1,4 @@
-/*! VerseTip 1.1.0 | MIT | https://github.com/FreeKev/versetip */
+/*! VerseTip 1.1.1 | MIT | https://github.com/FreeKev/versetip */
 (() => {
   // src/books.js
   var BOOKS = [
@@ -215,7 +215,7 @@
   }
 
   // src/index.js
-  var VERSION = "1.1.0";
+  var VERSION = "1.1.1";
   var SCRIPT = document.currentScript;
   var DEFAULTS = {
     version: "kjv",
@@ -638,7 +638,7 @@ header { flex-wrap: wrap; }
   }
   function hostStyle() {
     const s = document.createElement("style");
-    s.textContent = ".versetip{text-decoration-style:dotted;text-underline-offset:.18em;cursor:help}a.versetip{cursor:pointer}span.versetip:focus-visible{outline:2px solid currentColor;outline-offset:2px}";
+    s.textContent = ".versetip{text-decoration-style:dotted;text-underline-offset:.18em}span.versetip:focus-visible{outline:2px solid currentColor;outline-offset:2px}";
     document.head.append(s);
   }
   var started = false;

@@ -427,8 +427,8 @@ function observe() {
 // The host page's own link styling applies; just mark references as hoverable.
 function hostStyle() {
   const s = document.createElement('style');
-  s.textContent = '.versetip{text-decoration-style:dotted;text-underline-offset:.18em;cursor:help}' +
-    'a.versetip{cursor:pointer}span.versetip:focus-visible{outline:2px solid currentColor;outline-offset:2px}';
+  s.textContent = '.versetip{text-decoration-style:dotted;text-underline-offset:.18em}' +
+    'span.versetip:focus-visible{outline:2px solid currentColor;outline-offset:2px}';
   document.head.append(s);
 }
 
