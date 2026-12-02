@@ -91,3 +91,8 @@ test('scan: old separators only when asked', () => {
   assert.deepEqual(old('Rom. 2 14. 15. Rom. 1. 19, 20. with chap. 2, 1.'),
     ['Rom. 2 14 = Romans 2:14', '15 = Romans 2:15', 'Rom. 1. 19 = Romans 1:19', '20 = Romans 1:20', 'chap. 2, 1 = Romans 2:1']);
 });
+
+test('scan: a 1-3 before a book starts the next reference', () => {
+  assert.deepEqual(found('Ier. 23, 6. 1 Cor. 1. 30, 31'), ['Ier. 23 = Jeremiah 23', '6 = Jeremiah 6', '1 Cor. 1. 30 = 1 Corinthians 1:30', '31 = 1 Corinthians 1:31']);
+  assert.deepEqual(found('Rom 8:2 Gal 2:20'), ['Rom 8:2 = Romans 8:2', 'Gal 2:20 = Galatians 2:20']);
+});

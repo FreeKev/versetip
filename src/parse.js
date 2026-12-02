@@ -47,11 +47,15 @@ export function passage(book, ch, v = null, eCh = null, eV = null) {
 
 const RANGE = String.raw`(\d{1,3})(?:\s?[:.]\s?(\d{1,3})[a-c]?)?(?:\s?[-–—]\s?(?:(\d{1,3})\s?[:.]\s?)?(\d{1,3})[a-c]?)?`;
 
+// A lone 1, 2 or 3 before a numbered book's name and a number starts the next reference ('Ier. 23, 6. 1 Cor. 1. 30'), so it is
+// not taken as a verse.
+const NOT_BOOK = String.raw`(?!(?<=\D[1-3])\.?\s(?:Sam|Sa|Kings|Kin|Kgs|Ki|Chron|Chr|Cor|Corinth|Thess?|The[sſ]+|Tim|Ti|Pet|Pe|Ioh|Iohn|Joh|John|Jo)\b\.?\s?\d)`;
+
 // The scanner's range also takes a roman chapter before a period ('xi. 6', 'xi.'); `old` adds ', ' and ' ' as the
 // chapter-verse separator.
 function scanRange(old) {
   const sep = old ? String.raw`(?:\s?[:.,]\s?|\s)` : String.raw`\s?[:.]\s?`;
-  return String.raw`(\d{1,3}|[ivxlc]{1,7}(?=\.|$))(?:${sep}(\d{1,3})[a-c]?)?(?:\s?[-–—]\s?(?:(\d{1,3})\s?[:.]\s?)?(\d{1,3})[a-c]?)?`;
+  return String.raw`(\d{1,3}|[ivxlc]{1,7}(?=\.|$))(?:${sep}(\d{1,3})${NOT_BOOK}[a-c]?)?(?:\s?[-–—]\s?(?:(\d{1,3})\s?[:.]\s?)?(\d{1,3})${NOT_BOOK}[a-c]?)?`;
 }
 
 const ROMAN = { i: 1, v: 5, x: 10, l: 50, c: 100 };
