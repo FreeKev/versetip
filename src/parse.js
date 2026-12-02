@@ -49,7 +49,7 @@ const RANGE = String.raw`(\d{1,3})(?:\s?[:.]\s?(\d{1,3})[a-c]?)?(?:\s?[-–—]\
 
 // A lone 1, 2 or 3 before a numbered book's name and a number starts the next reference ('Ier. 23, 6. 1 Cor. 1. 30'), so it is
 // not taken as a verse.
-const NOT_BOOK = String.raw`(?!(?<=\D[1-3])\.?\s(?:Sam|Sa|Kings|Kin|Kgs|Ki|Chron|Chr|Cor|Corinth|Thess?|The[sſ]+|Tim|Ti|Pet|Pe|Ioh|Iohn|Joh|John|Jo)\b\.?\s?\d)`;
+const NOT_BOOK = String.raw`(?!(?<=\D[1-3])\.?\s(?:Sam|Sa|Kings|Kin|Kgs|Ki|Chron|Chr|Cor|Corinth|Thess?|The[sſ]+|Tim|Ti|Pet|Pe|Ioh|Iohn|Joh|John|Jo)\b\.?\s?(?:\d|[ivxlc]+\.))`;
 
 // The scanner's range also takes a roman chapter before a period ('xi. 6', 'xi.'); `old` adds ', ' and ' ' as the
 // chapter-verse separator.

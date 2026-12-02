@@ -1,4 +1,4 @@
-/*! VerseTip 1.2.0 | MIT | https://github.com/FreeKev/versetip */
+/*! VerseTip 1.2.1 | MIT | https://github.com/FreeKev/versetip */
 (() => {
   // src/books.js
   var BOOKS = [
@@ -123,7 +123,7 @@
     return valid(p) ? p : null;
   }
   var RANGE = String.raw`(\d{1,3})(?:\s?[:.]\s?(\d{1,3})[a-c]?)?(?:\s?[-–—]\s?(?:(\d{1,3})\s?[:.]\s?)?(\d{1,3})[a-c]?)?`;
-  var NOT_BOOK = String.raw`(?!(?<=\D[1-3])\.?\s(?:Sam|Sa|Kings|Kin|Kgs|Ki|Chron|Chr|Cor|Corinth|Thess?|The[sſ]+|Tim|Ti|Pet|Pe|Ioh|Iohn|Joh|John|Jo)\b\.?\s?\d)`;
+  var NOT_BOOK = String.raw`(?!(?<=\D[1-3])\.?\s(?:Sam|Sa|Kings|Kin|Kgs|Ki|Chron|Chr|Cor|Corinth|Thess?|The[sſ]+|Tim|Ti|Pet|Pe|Ioh|Iohn|Joh|John|Jo)\b\.?\s?(?:\d|[ivxlc]+\.))`;
   function scanRange(old) {
     const sep = old ? String.raw`(?:\s?[:.,]\s?|\s)` : String.raw`\s?[:.]\s?`;
     return String.raw`(\d{1,3}|[ivxlc]{1,7}(?=\.|$))(?:${sep}(\d{1,3})${NOT_BOOK}[a-c]?)?(?:\s?[-–—]\s?(?:(\d{1,3})\s?[:.]\s?)?(\d{1,3})${NOT_BOOK}[a-c]?)?`;
@@ -246,7 +246,7 @@
   }
 
   // src/index.js
-  var VERSION = "1.2.0";
+  var VERSION = "1.2.1";
   var SCRIPT = document.currentScript;
   var DEFAULTS = {
     version: "kjv",

@@ -88,6 +88,8 @@ test('scan: old separators only when asked', () => {
   const old = (text) => scan(text, { old: true }).map((m) => `${m.text} = ${format(m.passage)}`);
   assert.deepEqual(found('Mat. 18, 17'), ['Mat. 18 = Matthew 18', '17 = Matthew 17']);
   assert.deepEqual(old('Mat. 18, 17'), ['Mat. 18, 17 = Matthew 18:17']);
+  assert.deepEqual(old('Acts xviii. 2, 26, 1 Cor. xvi. 19'),
+    ['Acts xviii. 2 = Acts 18:2', '26 = Acts 18:26', '1 Cor. xvi. 19 = 1 Corinthians 16:19']);
   assert.deepEqual(old('Rom. 2 14. 15. Rom. 1. 19, 20. with chap. 2, 1.'),
     ['Rom. 2 14 = Romans 2:14', '15 = Romans 2:15', 'Rom. 1. 19 = Romans 1:19', '20 = Romans 1:20', 'chap. 2, 1 = Romans 2:1']);
 });
