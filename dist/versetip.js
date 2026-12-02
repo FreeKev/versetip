@@ -1,4 +1,4 @@
-/*! VerseTip 1.1.1 | MIT | https://github.com/FreeKev/versetip */
+/*! VerseTip 1.2.0 | MIT | https://github.com/FreeKev/versetip */
 (() => {
   // src/books.js
   var BOOKS = [
@@ -245,7 +245,7 @@
   }
 
   // src/index.js
-  var VERSION = "1.1.1";
+  var VERSION = "1.2.0";
   var SCRIPT = document.currentScript;
   var DEFAULTS = {
     version: "kjv",

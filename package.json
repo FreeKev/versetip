@@ -1,6 +1,6 @@
 {
   "name": "versetip",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "description": "Hover any Bible reference on a web page to read the verse: KJV, with optional Greek (TR / Byzantine) and Hebrew (WLC). One script tag, public-domain texts.",
   "type": "module",
   "main": "src/parse.js",
