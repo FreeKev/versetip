@@ -16,6 +16,7 @@ const DEFAULTS = {
   target: '_blank',
   root: 'body',
   ignore: '',              // extra CSS selector whose contents are never tagged
+  old: '',                 // CSS selector of old printings, read with 'Mat. 18, 17' = 18:17 (or true for the whole page)
   observe: false,          // tag content added to the page later
   theme: 'auto',           // 'auto' | 'light' | 'dark'
   maxVerses: 10,
@@ -139,6 +140,13 @@ function skipped(node) {
   return !el || el.closest(SKIP) || (cfg.ignore && el.closest(cfg.ignore));
 }
 
+// Text set as the old printers set it: under [data-versetip-old] or the `old` selector, or anywhere if `old` is true.
+function oldText(t) {
+  if (cfg.old === true || cfg.old === 'true') return true;
+  const el = t.parentElement;
+  return !!el && !!el.closest(cfg.old ? `[data-versetip-old], ${cfg.old}` : '[data-versetip-old]');
+}
+
 /** Tag every reference under `root` (default: the configured root).  Safe to call again on new content. */
 function tag(root) {
   root = root || document.querySelector(cfg.root) || document.body;
@@ -160,7 +168,7 @@ function tag(root) {
   const nodes = [];
   while (walker.nextNode()) nodes.push(walker.currentNode);
   for (const t of nodes) {
-    const found = scan(t.data);
+    const found = scan(t.data, { old: oldText(t) });
     if (!found.length) continue;
     const frag = document.createDocumentFragment();
     let at = 0;

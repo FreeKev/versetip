@@ -2,7 +2,7 @@
 // [OSIS id, display name, ...aliases]; aliases are matched case-insensitively with spaces and periods removed,
 // and a leading 1/2/3 also matches I/II/III, 1st/2nd/3rd and First/Second/Third.
 // Names and aliases follow the extra book table in bwref (BibleWorks reference parsing) plus common SBL and
-// Chicago abbreviations.
+// Chicago abbreviations, and the old printers' forms (Psal., Matth., Iohn, Esay; long s folds to s).
 
 export const BOOKS = [
   ['Gen', 'Genesis', 'gen', 'genesis', 'gn', 'ge'],
@@ -10,8 +10,8 @@ export const BOOKS = [
   ['Lev', 'Leviticus', 'lev', 'leviticus', 'lv', 'le'],
   ['Num', 'Numbers', 'num', 'numbers', 'nm', 'nu', 'numb'],
   ['Deut', 'Deuteronomy', 'deu', 'deut', 'deuteronomy', 'dt'],
-  ['Josh', 'Joshua', 'jos', 'josh', 'joshua', 'jsh'],
-  ['Judg', 'Judges', 'jdg', 'judg', 'judges', 'jg', 'jdgs'],
+  ['Josh', 'Joshua', 'jos', 'josh', 'joshua', 'jsh', 'iosh'],
+  ['Judg', 'Judges', 'jdg', 'judg', 'judges', 'jg', 'jdgs', 'iudg'],
   ['Ruth', 'Ruth', 'rut', 'ruth', 'ru', 'rth'],
   ['1Sam', '1 Samuel', '1sa', '1sam', '1samuel', '1sm', '1s'],
   ['2Sam', '2 Samuel', '2sa', '2sam', '2samuel', '2sm', '2s'],
@@ -22,21 +22,21 @@ export const BOOKS = [
   ['Ezra', 'Ezra', 'ezr', 'ezra'],
   ['Neh', 'Nehemiah', 'neh', 'nehemiah', 'ne'],
   ['Esth', 'Esther', 'est', 'esth', 'esther', 'es'],
-  ['Job', 'Job', 'job', 'jb'],
-  ['Ps', 'Psalms', 'psa', 'psalm', 'psalms', 'ps', 'pss', 'pslm', 'psm'],
+  ['Job', 'Job', 'job', 'jb', 'iob'],
+  ['Ps', 'Psalms', 'psa', 'psalm', 'psalms', 'ps', 'pss', 'pslm', 'psm', 'psal'],
   ['Prov', 'Proverbs', 'pro', 'prov', 'proverbs', 'prv', 'pr'],
   ['Eccl', 'Ecclesiastes', 'ecc', 'eccl', 'eccles', 'ecclesiastes', 'qoh', 'qoheleth'],
   ['Song', 'Song of Solomon', 'sol', 'song', 'songofsolomon', 'songofsongs', 'sos', 'ss', 'cant', 'canticles', 'sng'],
-  ['Isa', 'Isaiah', 'isa', 'isaiah', 'is'],
-  ['Jer', 'Jeremiah', 'jer', 'jeremiah', 'je', 'jr'],
+  ['Isa', 'Isaiah', 'isa', 'isaiah', 'is', 'isai', 'esa', 'esay', 'esai', 'esaias'],
+  ['Jer', 'Jeremiah', 'jer', 'jeremiah', 'je', 'jr', 'ier', 'ierem'],
   ['Lam', 'Lamentations', 'lam', 'lamentations', 'la'],
   ['Ezek', 'Ezekiel', 'eze', 'ezek', 'ezekiel', 'ezk'],
   ['Dan', 'Daniel', 'dan', 'daniel', 'dn', 'da'],
   ['Hos', 'Hosea', 'hos', 'hosea', 'ho'],
-  ['Joel', 'Joel', 'joe', 'joel', 'jl'],
+  ['Joel', 'Joel', 'joe', 'joel', 'jl', 'ioel'],
   ['Amos', 'Amos', 'amo', 'amos', 'am'],
   ['Obad', 'Obadiah', 'oba', 'obad', 'obadiah', 'ob'],
-  ['Jonah', 'Jonah', 'jon', 'jonah', 'jnh'],
+  ['Jonah', 'Jonah', 'jon', 'jonah', 'jnh', 'ionah'],
   ['Mic', 'Micah', 'mic', 'micah', 'mi'],
   ['Nah', 'Nahum', 'nah', 'nahum', 'na'],
   ['Hab', 'Habakkuk', 'hab', 'habakkuk', 'hb'],
@@ -44,14 +44,14 @@ export const BOOKS = [
   ['Hag', 'Haggai', 'hag', 'haggai', 'hg'],
   ['Zech', 'Zechariah', 'zec', 'zech', 'zechariah', 'zc'],
   ['Mal', 'Malachi', 'mal', 'malachi', 'ml'],
-  ['Matt', 'Matthew', 'mat', 'matt', 'matthew', 'mt'],
+  ['Matt', 'Matthew', 'mat', 'matt', 'matthew', 'mt', 'matth'],
   ['Mark', 'Mark', 'mar', 'mark', 'mk', 'mrk'],
   ['Luke', 'Luke', 'luk', 'luke', 'lk', 'lu'],
-  ['John', 'John', 'joh', 'john', 'jn', 'jhn'],
+  ['John', 'John', 'joh', 'john', 'jn', 'jhn', 'ioh', 'iohn'],
   ['Acts', 'Acts', 'act', 'acts', 'ac'],
   ['Rom', 'Romans', 'rom', 'romans', 'ro', 'rm'],
-  ['1Cor', '1 Corinthians', '1co', '1cor', '1corinthians'],
-  ['2Cor', '2 Corinthians', '2co', '2cor', '2corinthians'],
+  ['1Cor', '1 Corinthians', '1co', '1cor', '1corinthians', '1corinth'],
+  ['2Cor', '2 Corinthians', '2co', '2cor', '2corinthians', '2corinth'],
   ['Gal', 'Galatians', 'gal', 'galatians', 'ga'],
   ['Eph', 'Ephesians', 'eph', 'ephes', 'ephesians'],
   ['Phil', 'Philippians', 'phi', 'phil', 'philippians', 'php', 'pp'],
@@ -63,13 +63,13 @@ export const BOOKS = [
   ['Titus', 'Titus', 'tit', 'titus'],
   ['Phlm', 'Philemon', 'phm', 'phlm', 'philem', 'philemon', 'pm'],
   ['Heb', 'Hebrews', 'heb', 'hebrews'],
-  ['Jas', 'James', 'jam', 'jas', 'james', 'jm'],
+  ['Jas', 'James', 'jam', 'jas', 'james', 'jm', 'iam', 'iames'],
   ['1Pet', '1 Peter', '1pe', '1pet', '1peter', '1pt'],
   ['2Pet', '2 Peter', '2pe', '2pet', '2peter', '2pt'],
-  ['1John', '1 John', '1jo', '1john', '1jn', '1jhn'],
-  ['2John', '2 John', '2jo', '2john', '2jn', '2jhn'],
-  ['3John', '3 John', '3jo', '3john', '3jn', '3jhn'],
-  ['Jude', 'Jude', 'jud', 'jude', 'jd'],
+  ['1John', '1 John', '1jo', '1john', '1jn', '1jhn', '1ioh', '1iohn'],
+  ['2John', '2 John', '2jo', '2john', '2jn', '2jhn', '2ioh', '2iohn'],
+  ['3John', '3 John', '3jo', '3john', '3jn', '3jhn', '3ioh', '3iohn'],
+  ['Jude', 'Jude', 'jud', 'jude', 'jd', 'iude'],
   ['Rev', 'Revelation', 'rev', 'revelation', 'revelations', 'rv', 'apoc', 'apocalypse'],
 ];
 
@@ -82,7 +82,7 @@ const NUM_WORDS = { i: '1', ii: '2', iii: '3', first: '1', second: '2', third: '
 
 /** Normalize a typed book name: 'I John' -> '1john', '1 Cor.' -> '1cor', 'Song of Songs' -> 'songofsongs'. */
 export function fold(s) {
-  s = s.toLowerCase().replace(/\./g, ' ').trim();
+  s = s.toLowerCase().replace(/ſ/g, 's').replace(/\./g, ' ').trim();
   const m = s.match(/^(iii|ii|i|first|second|third|1st|2nd|3rd)\s+(?=\S)/);
   if (m) s = NUM_WORDS[m[1]] + s.slice(m[0].length);
   return s.replace(/\s+/g, '');

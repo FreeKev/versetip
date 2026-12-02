@@ -5,6 +5,11 @@
 //
 // A passage is { book, chapter, verse, endChapter, endVerse }; `verse` null = the whole chapter (endVerse null too).
 // References outside the KJV's versification (John 3:99, Jude 2:1) are rejected.
+//
+// Old printings are read too: roman chapters ('Heb. xi. 6', 'and ii. 14'), 'ver. 12' and 'chap. 2. 1' carrying a
+// list on, and old book forms ('Pſal.', 'Matth.', 'Iohn').  scan(text, { old: true }) also takes a comma or a space
+// between chapter and verse ('Mat. 18, 17', 'Rom. 2 14. 15'), as seventeenth-century printers set them; that is
+// off by default, since in modern prose 'Ps 1, 2' is two chapters.
 
 import { BY_ID, ONE_CHAPTER, findBook, allAliases } from './books.js';
 import { COUNTS } from './counts.js';
@@ -42,6 +47,27 @@ export function passage(book, ch, v = null, eCh = null, eV = null) {
 
 const RANGE = String.raw`(\d{1,3})(?:\s?[:.]\s?(\d{1,3})[a-c]?)?(?:\s?[-–—]\s?(?:(\d{1,3})\s?[:.]\s?)?(\d{1,3})[a-c]?)?`;
 
+// The scanner's range also takes a roman chapter before a period ('xi. 6', 'xi.'); `old` adds ', ' and ' ' as the
+// chapter-verse separator.
+function scanRange(old) {
+  const sep = old ? String.raw`(?:\s?[:.,]\s?|\s)` : String.raw`\s?[:.]\s?`;
+  return String.raw`(\d{1,3}|[ivxlc]{1,7}(?=\.|$))(?:${sep}(\d{1,3})[a-c]?)?(?:\s?[-–—]\s?(?:(\d{1,3})\s?[:.]\s?)?(\d{1,3})[a-c]?)?`;
+}
+
+const ROMAN = { i: 1, v: 5, x: 10, l: 50, c: 100 };
+
+// '23' -> 23, 'xxvi' -> 26
+function num(s) {
+  if (/^\d/.test(s)) return +s;
+  let n = 0, prev = 0;
+  for (const ch of [...s.toLowerCase()].reverse()) {
+    const v = ROMAN[ch];
+    if (v < prev) n -= v;
+    else { n += v; prev = v; }
+  }
+  return n;
+}
+
 /** One reference as typed on a command line: 'Rom 8:28', 'rom 8 28', '1 jn 1:9', 'Ps 23', 'Gen 1:1-2:3'. */
 export function parse(text) {
   text = String(text ?? '').trim().replace(/\s+/g, ' ');
@@ -65,10 +91,10 @@ export function parse(text) {
 // Two-letter abbreviations that are rarely English words, so 'Ps 23' and 'Jn 3' are tagged without a verse.
 const SAFE_SHORT = new Set(['ps', 'mt', 'mk', 'lk', 'jn', 'dt', 'gn', 'sa', 'ki', 'ch', 'co', 'th', 'ti', 'pe', 'jo']);
 const NUM_PREFIX = String.raw`(?:[1-3]|I{1,3}|First|Second|Third|1st|2nd|3rd)`;
-let SCAN = null;
+const SCAN = {};
 
-function scanner() {
-  if (SCAN) return SCAN;
+function scanner(old) {
+  if (SCAN[old]) return SCAN[old];
   const names = new Set();
   for (const a of allAliases()) {
     const m = a.match(/^([1-3])?(.*)$/);
@@ -79,14 +105,18 @@ function scanner() {
   const pats = [...multi.map((n) => n.split(' ').map(esc).join(String.raw`\s+`)),
     ...[...names].filter((n) => !multi.some((x) => x.replace(/ /g, '').toLowerCase() === n)).map(esc)]
     .sort((a, b) => b.length - a.length)
-    .map((p) => p[0].toUpperCase() + p.slice(1));
+    .map((p) => p[0].toUpperCase() + p.slice(1))
+    .map((p) => p.replace(/(?<!\\)s/g, '[sſ]'));
   const book = String.raw`(?:${NUM_PREFIX}\s?)?(?:${pats.join('|')})`;
   // The name's first letter must be a capital; later letters may be any case ('JOHN 3:16', 'John 3:16').
-  SCAN = {
-    main: new RegExp(String.raw`(?<![\wÀ-ɏ])(${book})(\.?)\s?(${RANGE})(?![\w:.]\d|\w)`, 'giu'),
-    more: new RegExp(String.raw`^(\s*[;,]\s*(?:and\s+)?)(${RANGE})(?![\w:.]\d|\w)`, 'iu'),
-  };
-  return SCAN;
+  // `more` continues a list: '; 6:23', ', and ii. 14', ' and 8:1', ', ver. 12' (a verse), ', chap. 2. 1' (a chapter).
+  const range = scanRange(old);
+  const list = old ? '[;,.]' : '[;,]';
+  return (SCAN[old] = {
+    range: new RegExp(`^${range}$`, 'iu'),
+    main: new RegExp(String.raw`(?<![\wÀ-ɏ])(${book})(\.?)\s?(${range})(?![\w:.]\d|\w)`, 'giu'),
+    more: new RegExp(String.raw`^(\s*(?:${list}\s*(?:and\s+|with\s+)?|\s+and\s+)((?:ver|vers|verse|v|chap|ch)\.?\s?)?)(${range})(?![\w:.]\d|\w)`, 'iu'),
+  });
 }
 
 function esc(s) {
@@ -95,8 +125,8 @@ function esc(s) {
 
 /** Find references in prose: [{ index, length, text, passage }].  A list carries its book and chapter forward
  * (bwref `parse_list`): 'Rom 3:23; 6:23; 8:1-4, 28' gives four references, each with its own offsets. */
-export function scan(text) {
-  const { main, more } = scanner();
+export function scan(text, { old = false } = {}) {
+  const { main, more, range } = scanner(old);
   const out = [];
   main.lastIndex = 0;
   let m;
@@ -106,7 +136,7 @@ export function scan(text) {
     const book = findBook(name, true);
     if (!book) continue;
     const bare = name.replace(/^(?:[1-3]\s?|(?:I{1,3}|First|Second|Third|1st|2nd|3rd)\s+)/, '').toLowerCase();
-    const r = ref.match(new RegExp(`^${RANGE}$`));
+    const r = ref.match(range);
     if (bare.length <= 2 && !SAFE_SHORT.has(bare) && r[2] == null && !ONE_CHAPTER.has(book)) continue;
     const first = fromMatch(book, r, null);
     if (!first) continue;
@@ -116,11 +146,15 @@ export function scan(text) {
       const c = text.slice(pos).match(more);
       if (!c) break;
       // 'Matt 5:3-12, 1 Cor 13': the 1 starts the next book, not Matt 5:1.
-      const after = text.slice(pos + c[0].length).match(/^\.?\s?([A-Za-z]+)/);
-      if (/^[1-3]$/.test(c[2]) && after && findBook(c[2] + after[1], true)) break;
-      const next = fromMatch(book, c[2].match(new RegExp(`^${RANGE}$`)), ctx);
+      const after = text.slice(pos + c[0].length).match(/^\.?\s?([A-Za-zſ]+)/);
+      if (/^[1-3]$/.test(c[3]) && after && findBook(c[3] + after[1], true)) break;
+      const word = (c[2] || '').toLowerCase().replace(/[.\s]/g, '');
+      const kind = !word ? null : word.startsWith('ch') ? 'chapter' : 'verse';
+      if (kind === 'verse' && c[3].match(range)[2] != null) break;          // 'ver. 3:4' is not a verse
+      const next = fromMatch(book, c[3].match(range), ctx, kind);
       if (!next) break;
-      out.push({ index: pos + c[1].length, length: c[2].length, text: c[2], passage: next.p });
+      const at = pos + c[1].length - (c[2] || '').length;
+      out.push({ index: at, length: pos + c[0].length - at, text: text.slice(at, pos + c[0].length), passage: next.p });
       ctx = next;
       pos += c[0].length;
     }
@@ -129,12 +163,19 @@ export function scan(text) {
   return out;
 }
 
-// Turn RANGE groups into a passage.  With `ctx` (the previous item of a list), a bare number is a verse after a
-// verse reference and a chapter after a chapter reference; 'ch:v' starts a new chapter.
-function fromMatch(book, r, ctx) {
-  const n = (i) => (r[i] == null ? null : +r[i]);
+// Turn range groups into a passage.  With `ctx` (the previous item of a list), a bare number is a verse after a
+// verse reference and a chapter after a chapter reference; 'ch:v' starts a new chapter.  `kind` is what a 'ver.'
+// or 'chap.' before the number made it.
+function fromMatch(book, r, ctx, kind = null) {
+  const n = (i) => (r[i] == null ? null : num(r[i]));
   let p;
-  if (n(2) != null) p = passage(book, n(1), n(2), n(3) ?? (n(4) == null ? null : n(1)), n(4));
+  if (kind === 'chapter') {
+    if (n(2) != null) p = passage(book, n(1), n(2), n(3) ?? (n(4) == null ? null : n(1)), n(4));
+    else p = n(4) == null ? passage(book, n(1)) : passage(book, n(1), null, n(4));
+  } else if (kind === 'verse') {
+    const ch = ctx.p.endChapter;
+    p = n(4) == null ? passage(book, ch, n(1)) : passage(book, ch, n(1), ch, n(4));
+  } else if (n(2) != null) p = passage(book, n(1), n(2), n(3) ?? (n(4) == null ? null : n(1)), n(4));
   else if (ctx && ctx.verseLevel) {
     const ch = ctx.p.endChapter;
     p = n(4) == null ? passage(book, ch, n(1)) : n(3) == null ? passage(book, ch, n(1), ch, n(4)) : passage(book, ch, n(1), n(3), n(4));

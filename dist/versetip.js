@@ -7,8 +7,8 @@
     ["Lev", "Leviticus", "lev", "leviticus", "lv", "le"],
     ["Num", "Numbers", "num", "numbers", "nm", "nu", "numb"],
     ["Deut", "Deuteronomy", "deu", "deut", "deuteronomy", "dt"],
-    ["Josh", "Joshua", "jos", "josh", "joshua", "jsh"],
-    ["Judg", "Judges", "jdg", "judg", "judges", "jg", "jdgs"],
+    ["Josh", "Joshua", "jos", "josh", "joshua", "jsh", "iosh"],
+    ["Judg", "Judges", "jdg", "judg", "judges", "jg", "jdgs", "iudg"],
     ["Ruth", "Ruth", "rut", "ruth", "ru", "rth"],
     ["1Sam", "1 Samuel", "1sa", "1sam", "1samuel", "1sm", "1s"],
     ["2Sam", "2 Samuel", "2sa", "2sam", "2samuel", "2sm", "2s"],
@@ -19,21 +19,21 @@
     ["Ezra", "Ezra", "ezr", "ezra"],
     ["Neh", "Nehemiah", "neh", "nehemiah", "ne"],
     ["Esth", "Esther", "est", "esth", "esther", "es"],
-    ["Job", "Job", "job", "jb"],
-    ["Ps", "Psalms", "psa", "psalm", "psalms", "ps", "pss", "pslm", "psm"],
+    ["Job", "Job", "job", "jb", "iob"],
+    ["Ps", "Psalms", "psa", "psalm", "psalms", "ps", "pss", "pslm", "psm", "psal"],
     ["Prov", "Proverbs", "pro", "prov", "proverbs", "prv", "pr"],
     ["Eccl", "Ecclesiastes", "ecc", "eccl", "eccles", "ecclesiastes", "qoh", "qoheleth"],
     ["Song", "Song of Solomon", "sol", "song", "songofsolomon", "songofsongs", "sos", "ss", "cant", "canticles", "sng"],
-    ["Isa", "Isaiah", "isa", "isaiah", "is"],
-    ["Jer", "Jeremiah", "jer", "jeremiah", "je", "jr"],
+    ["Isa", "Isaiah", "isa", "isaiah", "is", "isai", "esa", "esay", "esai", "esaias"],
+    ["Jer", "Jeremiah", "jer", "jeremiah", "je", "jr", "ier", "ierem"],
     ["Lam", "Lamentations", "lam", "lamentations", "la"],
     ["Ezek", "Ezekiel", "eze", "ezek", "ezekiel", "ezk"],
     ["Dan", "Daniel", "dan", "daniel", "dn", "da"],
     ["Hos", "Hosea", "hos", "hosea", "ho"],
-    ["Joel", "Joel", "joe", "joel", "jl"],
+    ["Joel", "Joel", "joe", "joel", "jl", "ioel"],
     ["Amos", "Amos", "amo", "amos", "am"],
     ["Obad", "Obadiah", "oba", "obad", "obadiah", "ob"],
-    ["Jonah", "Jonah", "jon", "jonah", "jnh"],
+    ["Jonah", "Jonah", "jon", "jonah", "jnh", "ionah"],
     ["Mic", "Micah", "mic", "micah", "mi"],
     ["Nah", "Nahum", "nah", "nahum", "na"],
     ["Hab", "Habakkuk", "hab", "habakkuk", "hb"],
@@ -41,14 +41,14 @@
     ["Hag", "Haggai", "hag", "haggai", "hg"],
     ["Zech", "Zechariah", "zec", "zech", "zechariah", "zc"],
     ["Mal", "Malachi", "mal", "malachi", "ml"],
-    ["Matt", "Matthew", "mat", "matt", "matthew", "mt"],
+    ["Matt", "Matthew", "mat", "matt", "matthew", "mt", "matth"],
     ["Mark", "Mark", "mar", "mark", "mk", "mrk"],
     ["Luke", "Luke", "luk", "luke", "lk", "lu"],
-    ["John", "John", "joh", "john", "jn", "jhn"],
+    ["John", "John", "joh", "john", "jn", "jhn", "ioh", "iohn"],
     ["Acts", "Acts", "act", "acts", "ac"],
     ["Rom", "Romans", "rom", "romans", "ro", "rm"],
-    ["1Cor", "1 Corinthians", "1co", "1cor", "1corinthians"],
-    ["2Cor", "2 Corinthians", "2co", "2cor", "2corinthians"],
+    ["1Cor", "1 Corinthians", "1co", "1cor", "1corinthians", "1corinth"],
+    ["2Cor", "2 Corinthians", "2co", "2cor", "2corinthians", "2corinth"],
     ["Gal", "Galatians", "gal", "galatians", "ga"],
     ["Eph", "Ephesians", "eph", "ephes", "ephesians"],
     ["Phil", "Philippians", "phi", "phil", "philippians", "php", "pp"],
@@ -60,13 +60,13 @@
     ["Titus", "Titus", "tit", "titus"],
     ["Phlm", "Philemon", "phm", "phlm", "philem", "philemon", "pm"],
     ["Heb", "Hebrews", "heb", "hebrews"],
-    ["Jas", "James", "jam", "jas", "james", "jm"],
+    ["Jas", "James", "jam", "jas", "james", "jm", "iam", "iames"],
     ["1Pet", "1 Peter", "1pe", "1pet", "1peter", "1pt"],
     ["2Pet", "2 Peter", "2pe", "2pet", "2peter", "2pt"],
-    ["1John", "1 John", "1jo", "1john", "1jn", "1jhn"],
-    ["2John", "2 John", "2jo", "2john", "2jn", "2jhn"],
-    ["3John", "3 John", "3jo", "3john", "3jn", "3jhn"],
-    ["Jude", "Jude", "jud", "jude", "jd"],
+    ["1John", "1 John", "1jo", "1john", "1jn", "1jhn", "1ioh", "1iohn"],
+    ["2John", "2 John", "2jo", "2john", "2jn", "2jhn", "2ioh", "2iohn"],
+    ["3John", "3 John", "3jo", "3john", "3jn", "3jhn", "3ioh", "3iohn"],
+    ["Jude", "Jude", "jud", "jude", "jd", "iude"],
     ["Rev", "Revelation", "rev", "revelation", "revelations", "rv", "apoc", "apocalypse"]
   ];
   var OT_COUNT = 39;
@@ -74,7 +74,7 @@
   var BY_ID = new Map(BOOKS.map(([id, name], i) => [id, { id, name, index: i, nt: i >= OT_COUNT }]));
   var NUM_WORDS = { i: "1", ii: "2", iii: "3", first: "1", second: "2", third: "3", "1st": "1", "2nd": "2", "3rd": "3" };
   function fold(s) {
-    s = s.toLowerCase().replace(/\./g, " ").trim();
+    s = s.toLowerCase().replace(/ſ/g, "s").replace(/\./g, " ").trim();
     const m = s.match(/^(iii|ii|i|first|second|third|1st|2nd|3rd)\s+(?=\S)/);
     if (m) s = NUM_WORDS[m[1]] + s.slice(m[0].length);
     return s.replace(/\s+/g, "");
@@ -123,6 +123,24 @@
     return valid(p) ? p : null;
   }
   var RANGE = String.raw`(\d{1,3})(?:\s?[:.]\s?(\d{1,3})[a-c]?)?(?:\s?[-–—]\s?(?:(\d{1,3})\s?[:.]\s?)?(\d{1,3})[a-c]?)?`;
+  function scanRange(old) {
+    const sep = old ? String.raw`(?:\s?[:.,]\s?|\s)` : String.raw`\s?[:.]\s?`;
+    return String.raw`(\d{1,3}|[ivxlc]{1,7}(?=\.|$))(?:${sep}(\d{1,3})[a-c]?)?(?:\s?[-–—]\s?(?:(\d{1,3})\s?[:.]\s?)?(\d{1,3})[a-c]?)?`;
+  }
+  var ROMAN = { i: 1, v: 5, x: 10, l: 50, c: 100 };
+  function num(s) {
+    if (/^\d/.test(s)) return +s;
+    let n = 0, prev = 0;
+    for (const ch of [...s.toLowerCase()].reverse()) {
+      const v = ROMAN[ch];
+      if (v < prev) n -= v;
+      else {
+        n += v;
+        prev = v;
+      }
+    }
+    return n;
+  }
   function parse(text) {
     text = String(text ?? "").trim().replace(/\s+/g, " ");
     const m = text.match(/^((?:[1-3]|i{1,3}|first|second|third|1st|2nd|3rd)?\s?[a-z][a-z. ]*?)\.?\s?(\d.*)$/i);
@@ -138,9 +156,9 @@
   }
   var SAFE_SHORT = /* @__PURE__ */ new Set(["ps", "mt", "mk", "lk", "jn", "dt", "gn", "sa", "ki", "ch", "co", "th", "ti", "pe", "jo"]);
   var NUM_PREFIX = String.raw`(?:[1-3]|I{1,3}|First|Second|Third|1st|2nd|3rd)`;
-  var SCAN = null;
-  function scanner() {
-    if (SCAN) return SCAN;
+  var SCAN = {};
+  function scanner(old) {
+    if (SCAN[old]) return SCAN[old];
     const names = /* @__PURE__ */ new Set();
     for (const a of allAliases()) {
       const m = a.match(/^([1-3])?(.*)$/);
@@ -150,19 +168,21 @@
     const pats = [
       ...multi.map((n) => n.split(" ").map(esc).join(String.raw`\s+`)),
       ...[...names].filter((n) => !multi.some((x) => x.replace(/ /g, "").toLowerCase() === n)).map(esc)
-    ].sort((a, b) => b.length - a.length).map((p) => p[0].toUpperCase() + p.slice(1));
+    ].sort((a, b) => b.length - a.length).map((p) => p[0].toUpperCase() + p.slice(1)).map((p) => p.replace(/(?<!\\)s/g, "[s\u017F]"));
     const book = String.raw`(?:${NUM_PREFIX}\s?)?(?:${pats.join("|")})`;
-    SCAN = {
-      main: new RegExp(String.raw`(?<![\wÀ-ɏ])(${book})(\.?)\s?(${RANGE})(?![\w:.]\d|\w)`, "giu"),
-      more: new RegExp(String.raw`^(\s*[;,]\s*(?:and\s+)?)(${RANGE})(?![\w:.]\d|\w)`, "iu")
+    const range = scanRange(old);
+    const list = old ? "[;,.]" : "[;,]";
+    return SCAN[old] = {
+      range: new RegExp(`^${range}$`, "iu"),
+      main: new RegExp(String.raw`(?<![\wÀ-ɏ])(${book})(\.?)\s?(${range})(?![\w:.]\d|\w)`, "giu"),
+      more: new RegExp(String.raw`^(\s*(?:${list}\s*(?:and\s+|with\s+)?|\s+and\s+)((?:ver|vers|verse|v|chap|ch)\.?\s?)?)(${range})(?![\w:.]\d|\w)`, "iu")
     };
-    return SCAN;
   }
   function esc(s) {
     return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   }
-  function scan(text) {
-    const { main, more } = scanner();
+  function scan(text, { old = false } = {}) {
+    const { main, more, range } = scanner(old);
     const out = [];
     main.lastIndex = 0;
     let m;
@@ -172,7 +192,7 @@
       const book = findBook(name, true);
       if (!book) continue;
       const bare = name.replace(/^(?:[1-3]\s?|(?:I{1,3}|First|Second|Third|1st|2nd|3rd)\s+)/, "").toLowerCase();
-      const r = ref.match(new RegExp(`^${RANGE}$`));
+      const r = ref.match(range);
       if (bare.length <= 2 && !SAFE_SHORT.has(bare) && r[2] == null && !ONE_CHAPTER.has(book)) continue;
       const first = fromMatch(book, r, null);
       if (!first) continue;
@@ -181,11 +201,15 @@
       for (; ; ) {
         const c = text.slice(pos).match(more);
         if (!c) break;
-        const after = text.slice(pos + c[0].length).match(/^\.?\s?([A-Za-z]+)/);
-        if (/^[1-3]$/.test(c[2]) && after && findBook(c[2] + after[1], true)) break;
-        const next = fromMatch(book, c[2].match(new RegExp(`^${RANGE}$`)), ctx);
+        const after = text.slice(pos + c[0].length).match(/^\.?\s?([A-Za-zſ]+)/);
+        if (/^[1-3]$/.test(c[3]) && after && findBook(c[3] + after[1], true)) break;
+        const word = (c[2] || "").toLowerCase().replace(/[.\s]/g, "");
+        const kind = !word ? null : word.startsWith("ch") ? "chapter" : "verse";
+        if (kind === "verse" && c[3].match(range)[2] != null) break;
+        const next = fromMatch(book, c[3].match(range), ctx, kind);
         if (!next) break;
-        out.push({ index: pos + c[1].length, length: c[2].length, text: c[2], passage: next.p });
+        const at = pos + c[1].length - (c[2] || "").length;
+        out.push({ index: at, length: pos + c[0].length - at, text: text.slice(at, pos + c[0].length), passage: next.p });
         ctx = next;
         pos += c[0].length;
       }
@@ -193,10 +217,16 @@
     }
     return out;
   }
-  function fromMatch(book, r, ctx) {
-    const n = (i) => r[i] == null ? null : +r[i];
+  function fromMatch(book, r, ctx, kind = null) {
+    const n = (i) => r[i] == null ? null : num(r[i]);
     let p;
-    if (n(2) != null) p = passage(book, n(1), n(2), n(3) ?? (n(4) == null ? null : n(1)), n(4));
+    if (kind === "chapter") {
+      if (n(2) != null) p = passage(book, n(1), n(2), n(3) ?? (n(4) == null ? null : n(1)), n(4));
+      else p = n(4) == null ? passage(book, n(1)) : passage(book, n(1), null, n(4));
+    } else if (kind === "verse") {
+      const ch = ctx.p.endChapter;
+      p = n(4) == null ? passage(book, ch, n(1)) : passage(book, ch, n(1), ch, n(4));
+    } else if (n(2) != null) p = passage(book, n(1), n(2), n(3) ?? (n(4) == null ? null : n(1)), n(4));
     else if (ctx && ctx.verseLevel) {
       const ch = ctx.p.endChapter;
       p = n(4) == null ? passage(book, ch, n(1)) : n(3) == null ? passage(book, ch, n(1), ch, n(4)) : passage(book, ch, n(1), n(3), n(4));
@@ -233,6 +263,8 @@
     root: "body",
     ignore: "",
     // extra CSS selector whose contents are never tagged
+    old: "",
+    // CSS selector of old printings, read with 'Mat. 18, 17' = 18:17 (or true for the whole page)
     observe: false,
     // tag content added to the page later
     theme: "auto",
@@ -345,6 +377,11 @@
     const el2 = node.parentElement;
     return !el2 || el2.closest(SKIP) || cfg.ignore && el2.closest(cfg.ignore);
   }
+  function oldText(t) {
+    if (cfg.old === true || cfg.old === "true") return true;
+    const el2 = t.parentElement;
+    return !!el2 && !!el2.closest(cfg.old ? `[data-versetip-old], ${cfg.old}` : "[data-versetip-old]");
+  }
   function tag(root) {
     root = root || document.querySelector(cfg.root) || document.body;
     if (!root) return 0;
@@ -364,7 +401,7 @@
     const nodes = [];
     while (walker.nextNode()) nodes.push(walker.currentNode);
     for (const t of nodes) {
-      const found = scan(t.data);
+      const found = scan(t.data, { old: oldText(t) });
       if (!found.length) continue;
       const frag = document.createDocumentFragment();
       let at = 0;
@@ -483,12 +520,12 @@ header { flex-wrap: wrap; }
     const multi = list.length > 1 || p.verse == null;
     const crossChapter = list.some((v) => v.chapter !== list[0].chapter);
     for (const v of list) {
-      const num = crossChapter || v.verse === 1 && v.chapter !== p.chapter ? `${v.chapter}:${v.verse}` : `${v.verse}`;
+      const num2 = crossChapter || v.verse === 1 && v.chapter !== p.chapter ? `${v.chapter}:${v.verse}` : `${v.verse}`;
       const text = version === "wlc" ? hebrew(v.text) : v.text;
       sec.append(el(
         "p",
         { class: cls, lang: LANG[version] },
-        multi ? el("sup", {}, num) : null,
+        multi ? el("sup", {}, num2) : null,
         text
       ));
     }

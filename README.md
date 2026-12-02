@@ -53,6 +53,7 @@ or with a global set before the script loads:
 | `target` | `_blank` | Link target |
 | `root` | `body` | CSS selector: tag references only inside this element |
 | `ignore` | | CSS selector whose contents are never tagged |
+| `old` | | CSS selector of old printings (or `true` for the whole page); see below |
 | `observe` | `false` | `true` also tags content added to the page later (single-page apps, infinite scroll) |
 | `theme` | `auto` | `auto` follows the visitor's system setting; `light`; `dark` |
 | `max-verses` | `10` | Longest passage shown in full; longer ones end with "…" |
@@ -92,6 +93,16 @@ To give any text a verse card, name the passage yourself:
 | `1 Cor. 13`, `I Cor 13`, `First Corinthians 13`, `1st Cor 13` | 1 Corinthians 13 |
 | `Jude 3`, `Phlm 4-6` | verse numbers in one-chapter books |
 | `Song of Songs 2:4`, `Song of Solomon 2:4` | Song of Solomon 2:4 |
+| `Acts xxvi. 18`, `Heb. xi.`, `1 Thess. 1:6, and ii. 14` | roman chapters, as older books print them |
+| `Matth. 18. 17, ver. 20`, `Eph. iv. 11, chap. v. 23` | *ver.* and *chap.* carry a list on |
+| `Pſal. 19. 1`, `Iohn 3. 16`, `Esay 53. 5` | old book names and the long s |
+
+### Seventeenth-century printings
+
+Old printers also set chapter and verse apart with a comma or a space: `Mat. 18, 17`, `Rom. 2 14. 15`. In modern
+prose `Ps 1, 2` means two chapters, so this reading is off unless you ask for it: mark the text with
+`data-versetip-old` (or pass `old` a selector, or `true` for the whole page). `VerseTip.scan(text, { old: true })`
+does the same from JavaScript.
 
 A book name has to start with a capital letter, and two-letter abbreviations that are also English words (*Is*,
 *Am*) need a verse (`Is 53:5`, not `Is 53`), so ordinary prose like "this is 5 times" is left alone. References that

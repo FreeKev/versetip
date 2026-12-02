@@ -72,3 +72,22 @@ test('scan: offsets point at the text', () => {
   for (const m of scan(text)) assert.equal(text.slice(m.index, m.index + m.length), m.text);
   assert.equal(scan(text).length, 2);
 });
+
+test('scan: old printings', () => {
+  assert.deepEqual(found('Acts xxvi. 18 and Heb. xi.'), ['Acts xxvi. 18 = Acts 26:18', 'Heb. xi = Hebrews 11']);
+  assert.deepEqual(found('1 Thess. 1:6, and ii. 14; Heb. 13:7'),
+    ['1 Thess. 1:6 = 1 Thessalonians 1:6', 'ii. 14 = 1 Thessalonians 2:14', 'Heb. 13:7 = Hebrews 13:7']);
+  assert.deepEqual(found('Acts 21. 20. Pſal. 19. 1, 2'), ['Acts 21. 20 = Acts 21:20', 'Pſal. 19. 1 = Psalms 19:1', '2 = Psalms 19:2']);
+  assert.deepEqual(found('Matth. 18. 17, ver. 20; Iohn 3. 16; Esay 53. 5'),
+    ['Matth. 18. 17 = Matthew 18:17', 'ver. 20 = Matthew 18:20', 'Iohn 3. 16 = John 3:16', 'Esay 53. 5 = Isaiah 53:5']);
+  assert.deepEqual(found('Eph. iv. 11, chap. v. 23'), ['Eph. iv. 11 = Ephesians 4:11', 'chap. v. 23 = Ephesians 5:23']);
+  assert.deepEqual(found('Rom 1:3 and 2:4'), ['Rom 1:3 = Romans 1:3', '2:4 = Romans 2:4']);
+});
+
+test('scan: old separators only when asked', () => {
+  const old = (text) => scan(text, { old: true }).map((m) => `${m.text} = ${format(m.passage)}`);
+  assert.deepEqual(found('Mat. 18, 17'), ['Mat. 18 = Matthew 18', '17 = Matthew 17']);
+  assert.deepEqual(old('Mat. 18, 17'), ['Mat. 18, 17 = Matthew 18:17']);
+  assert.deepEqual(old('Rom. 2 14. 15. Rom. 1. 19, 20. with chap. 2, 1.'),
+    ['Rom. 2 14 = Romans 2:14', '15 = Romans 2:15', 'Rom. 1. 19 = Romans 1:19', '20 = Romans 1:20', 'chap. 2, 1 = Romans 2:1']);
+});
